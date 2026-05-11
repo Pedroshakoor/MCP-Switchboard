@@ -5,8 +5,8 @@ Thank you for helping build the universal MCP registry!
 ## Development Setup
 
 ```bash
-git clone https://github.com/your-org/mcp-hub
-cd mcp-hub
+git clone https://github.com/Pedroshakoor/MCP-Switchboard
+cd MCP-Switchboard
 python -m venv .venv
 source .venv/bin/activate  # or .venv\Scripts\activate on Windows
 pip install -r requirements.txt

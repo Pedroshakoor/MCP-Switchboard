@@ -87,8 +87,8 @@ graph TB
 
 ```bash
 # Clone and start
-git clone https://github.com/your-org/mcp-hub
-cd mcp-hub
+git clone https://github.com/Pedroshakoor/MCP-Switchboard
+cd MCP-Switchboard
 cp .env.example .env
 
 # Run with Docker (recommended)
@@ -367,13 +367,13 @@ We welcome contributions! See [CONTRIBUTING.md](CONTRIBUTING.md) for:
 - Rate limiting per API key
 - CORS configured per environment
 
-Found a security issue? Email `security@your-org.com` — do not open a public issue.
+Found a security issue? Please reach out on X [@pedroshakoor](https://x.com/pedroshakoor) or file a private security report — do not open a public issue.
 
 ---
 
 ## License
 
-MIT © 2025 Your Organization
+MIT © 2025 Pedro Shakoor
 
 ---
 
