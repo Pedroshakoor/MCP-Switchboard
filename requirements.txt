@@ -1,0 +1,46 @@
+# ─── MCP Hub Dependencies ─────────────────────────────────────────────────────
+
+# Web framework
+fastapi==0.115.5
+uvicorn[standard]==0.32.1
+python-multipart==0.0.12
+
+# Templating
+jinja2==3.1.4
+
+# Database (async SQLAlchemy + both drivers)
+sqlalchemy[asyncio]==2.0.36
+aiosqlite==0.20.0
+asyncpg==0.30.0
+alembic==1.14.0
+
+# Auth
+python-jose[cryptography]==3.3.0
+bcrypt==4.2.1
+python-dotenv==1.0.1
+
+# HTTP client (for proxy + health checks)
+httpx==0.28.1
+
+# MCP Python SDK
+mcp==1.9.0
+
+# Validation / settings
+pydantic[email]==2.10.3
+pydantic-settings==2.6.1
+email-validator==2.2.0
+
+# Rate limiting
+slowapi==0.1.9
+
+# Background tasks
+anyio==4.7.0
+
+# Utilities
+structlog==24.4.0
+rich==13.9.4
+
+# Dev / testing (optional — comment out for prod image)
+pytest==8.3.4
+pytest-asyncio==0.24.0
+httpx==0.28.1

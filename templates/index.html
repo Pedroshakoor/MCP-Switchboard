@@ -1,0 +1,139 @@
+{% extends "base.html" %}
+{% block title %}MCP Hub — Universal MCP Registry{% endblock %}
+
+{% block content %}
+
+<!-- ── Hero ─────────────────────────────────────────────────────────────── -->
+<section class="relative overflow-hidden pt-24 pb-20 px-4">
+  <!-- Background glow -->
+  <div class="absolute inset-0 -z-10">
+    <div class="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[400px]
+                bg-hub-700/20 rounded-full blur-3xl"></div>
+  </div>
+
+  <div class="max-w-4xl mx-auto text-center">
+    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full
+                bg-hub-900/60 border border-hub-700/50 text-hub-400 text-xs mb-6">
+      <span class="w-1.5 h-1.5 rounded-full bg-green-400 animate-pulse"></span>
+      {{ total_servers }} active servers &nbsp;·&nbsp; {{ total_tools }} tools available
+    </div>
+
+    <h1 class="text-4xl sm:text-6xl font-extrabold text-white leading-tight mb-6">
+      The Universal<br/>
+      <span class="text-transparent bg-clip-text bg-gradient-to-r from-hub-400 to-purple-400">
+        MCP Registry
+      </span>
+    </h1>
+
+    <p class="text-lg text-gray-400 max-w-2xl mx-auto mb-10">
+      One connection to every MCP server. Discover, secure, route, and compose
+      tools across the entire Model Context Protocol ecosystem.
+    </p>
+
+    <!-- Search bar -->
+    <form action="/servers" method="GET" class="flex gap-2 max-w-xl mx-auto mb-8">
+      <input
+        type="text"
+        name="q"
+        placeholder="Search servers, tools, categories…"
+        class="flex-1 px-4 py-3 rounded-xl bg-gray-800 border border-gray-700
+               text-white placeholder-gray-500 focus:outline-none
+               focus:border-hub-500 focus:ring-1 focus:ring-hub-500 transition"
+      />
+      <button type="submit"
+              class="px-5 py-3 bg-hub-600 hover:bg-hub-500 rounded-xl
+                     font-medium transition-colors text-sm">
+        Search
+      </button>
+    </form>
+
+    <!-- Quick links -->
+    <div class="flex flex-wrap justify-center gap-2 text-sm">
+      {% for cat in ["github", "filesystem", "browser", "database", "ai", "devtools"] %}
+      <a href="/servers?category={{ cat }}"
+         class="px-3 py-1 rounded-full bg-gray-800 hover:bg-gray-700
+                border border-gray-700 text-gray-300 hover:text-white transition">
+        {{ cat }}
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- ── How it works ──────────────────────────────────────────────────────── -->
+<section class="max-w-6xl mx-auto px-4 py-16">
+  <h2 class="text-2xl font-bold text-center text-white mb-12">How It Works</h2>
+  <div class="grid sm:grid-cols-3 gap-6">
+    {% for step in [
+      ("01", "Connect Once", "Point any MCP client (Claude, Cursor, custom agents) to the hub. One endpoint, all servers."),
+      ("02", "Smart Routing", "Call any tool by name. The hub finds the best server, handles fallbacks, enforces permissions."),
+      ("03", "Full Audit", "Every tool call logged. Per-key scopes. Rate limiting. Sandbox mode. Security by default."),
+    ] %}
+    <div class="p-6 rounded-2xl bg-gray-900 border border-gray-800 hover:border-hub-700/50 transition-colors">
+      <div class="text-hub-500 text-sm font-mono font-bold mb-3">{{ step[0] }}</div>
+      <h3 class="font-semibold text-white mb-2">{{ step[1] }}</h3>
+      <p class="text-sm text-gray-400">{{ step[2] }}</p>
+    </div>
+    {% endfor %}
+  </div>
+</section>
+
+<!-- ── Featured servers ───────────────────────────────────────────────────── -->
+{% if featured %}
+<section class="max-w-6xl mx-auto px-4 py-10">
+  <div class="flex items-center justify-between mb-6">
+    <h2 class="text-xl font-bold text-white">Featured Servers</h2>
+    <a href="/servers?is_featured=true" class="text-sm text-hub-400 hover:text-hub-300 transition-colors">
+      View all →
+    </a>
+  </div>
+  <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+    {% for server in featured %}
+      {% include "partials/server_card.html" %}
+    {% endfor %}
+  </div>
+</section>
+{% endif %}
+
+<!-- ── Recently added ─────────────────────────────────────────────────────── -->
+{% if recent %}
+<section class="max-w-6xl mx-auto px-4 py-10">
+  <div class="flex items-center justify-between mb-6">
+    <h2 class="text-xl font-bold text-white">Recently Added</h2>
+    <a href="/servers?sort_by=created_at" class="text-sm text-hub-400 hover:text-hub-300 transition-colors">
+      View all →
+    </a>
+  </div>
+  <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+    {% for server in recent %}
+      {% include "partials/server_card.html" %}
+    {% endfor %}
+  </div>
+</section>
+{% endif %}
+
+<!-- ── CTA ───────────────────────────────────────────────────────────────── -->
+<section class="max-w-3xl mx-auto px-4 py-20 text-center">
+  <div class="p-10 rounded-3xl bg-gradient-to-br from-hub-900/60 to-gray-900
+              border border-hub-700/30">
+    <h2 class="text-2xl font-bold text-white mb-4">Add Your MCP Server</h2>
+    <p class="text-gray-400 mb-6">
+      Publish your server to the registry in under 2 minutes.
+      Get discovered by thousands of agents and developers.
+    </p>
+    <div class="flex flex-wrap justify-center gap-3">
+      <a href="/register"
+         class="px-5 py-2.5 bg-hub-600 hover:bg-hub-500 rounded-xl
+                font-medium text-sm transition-colors">
+        Create Account
+      </a>
+      <a href="/api/docs"
+         class="px-5 py-2.5 bg-gray-800 hover:bg-gray-700 rounded-xl
+                font-medium text-sm transition-colors border border-gray-700">
+        API Reference
+      </a>
+    </div>
+  </div>
+</section>
+
+{% endblock %}

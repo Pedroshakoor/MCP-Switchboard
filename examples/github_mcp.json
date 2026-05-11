@@ -1,0 +1,19 @@
+{
+  "_comment": "Example: Register the official GitHub MCP server",
+  "slug": "github",
+  "name": "GitHub MCP Server",
+  "description": "Official GitHub MCP server. Manage repos, issues, PRs, code search, and more.",
+  "long_description": "The GitHub MCP Server provides comprehensive GitHub API integration through the Model Context Protocol. Tools include repository management, issue tracking, pull request operations, code search, and GitHub Actions management.",
+  "transport": "stdio",
+  "command": "npx",
+  "command_args": ["-y", "@modelcontextprotocol/server-github"],
+  "version": "latest",
+  "author": "Anthropic / GitHub",
+  "author_url": "https://github.com/github/github-mcp-server",
+  "repository_url": "https://github.com/github/github-mcp-server",
+  "homepage_url": "https://github.com/github/github-mcp-server",
+  "license": "MIT",
+  "category": "github",
+  "tags": ["github", "git", "issues", "pull-requests", "code-search", "official"],
+  "is_official": true
+}

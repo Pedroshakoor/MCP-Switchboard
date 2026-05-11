@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{% block title %}MCP Hub{% endblock %} — Universal MCP Registry</title>
+  <meta name="description" content="The universal registry, router, and security layer for the MCP ecosystem." />
+
+  <!-- Tailwind CSS (CDN for simplicity — replace with local build in prod) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            hub: {
+              50:  '#f0f4ff',
+              100: '#dce8ff',
+              200: '#b3ccff',
+              500: '#4f7cff',
+              600: '#3a62e8',
+              700: '#2c4ec7',
+              900: '#1a2f7a',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- HTMX -->
+  <script src="https://unpkg.com/htmx.org@1.9.10" defer></script>
+
+  <!-- Alpine.js for small UI interactions -->
+  <script src="https://unpkg.com/alpinejs@3.13.5/dist/cdn.min.js" defer></script>
+
+  <link rel="stylesheet" href="/static/css/app.css" />
+  {% block head %}{% endblock %}
+</head>
+<body class="min-h-full bg-gray-950 text-gray-100 font-sans antialiased">
+
+<!-- ── Navigation ── -->
+<nav class="sticky top-0 z-50 bg-gray-900/80 backdrop-blur border-b border-gray-800">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 flex items-center justify-between h-16">
+
+    <!-- Logo -->
+    <a href="/" class="flex items-center gap-2 font-bold text-lg text-white hover:text-hub-500 transition-colors">
+      <svg class="w-7 h-7 text-hub-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+        <path stroke-linecap="round" stroke-linejoin="round"
+          d="M13 10V3L4 14h7v7l9-11h-7z"/>
+      </svg>
+      <span>MCP Hub</span>
+      <span class="text-xs font-normal text-gray-500 ml-1">beta</span>
+    </a>
+
+    <!-- Center nav links -->
+    <div class="hidden md:flex items-center gap-6 text-sm text-gray-300">
+      <a href="/servers" class="hover:text-white transition-colors">Servers</a>
+      <a href="/api/docs" class="hover:text-white transition-colors">API</a>
+      <a href="https://github.com/your-org/mcp-hub" target="_blank"
+         class="hover:text-white transition-colors">GitHub</a>
+    </div>
+
+    <!-- Auth actions -->
+    <div class="flex items-center gap-3">
+      {% if current_user %}
+        <span class="text-sm text-gray-400 hidden sm:block">{{ current_user.username }}</span>
+        <a href="/dashboard"
+           class="text-sm px-3 py-1.5 bg-gray-800 hover:bg-gray-700 rounded-lg transition-colors">
+          Dashboard
+        </a>
+      {% else %}
+        <a href="/login"
+           class="text-sm text-gray-300 hover:text-white transition-colors">Sign in</a>
+        <a href="/register"
+           class="text-sm px-3 py-1.5 bg-hub-600 hover:bg-hub-500 rounded-lg transition-colors font-medium">
+          Get Started
+        </a>
+      {% endif %}
+    </div>
+  </div>
+</nav>
+
+<!-- ── Main content ── -->
+<main>
+  {% block content %}{% endblock %}
+</main>
+
+<!-- ── Footer ── -->
+<footer class="border-t border-gray-800 mt-24 py-10 text-center text-sm text-gray-600">
+  <p>
+    MCP Hub — Open Source &nbsp;·&nbsp;
+    <a href="/api/docs" class="hover:text-gray-400 transition-colors">API Docs</a>
+    &nbsp;·&nbsp;
+    <a href="https://github.com/your-org/mcp-hub" target="_blank" class="hover:text-gray-400 transition-colors">GitHub</a>
+    &nbsp;·&nbsp;
+    <a href="https://modelcontextprotocol.io" target="_blank" class="hover:text-gray-400 transition-colors">MCP Protocol</a>
+  </p>
+</footer>
+
+<script src="/static/js/app.js"></script>
+{% block scripts %}{% endblock %}
+</body>
+</html>

@@ -1,0 +1,99 @@
+{% extends "base.html" %}
+{% block title %}Dashboard — MCP Hub{% endblock %}
+
+{% block content %}
+<div class="max-w-5xl mx-auto px-4 py-10">
+  <div class="flex items-center justify-between mb-8">
+    <h1 class="text-2xl font-bold text-white">Dashboard</h1>
+    <a href="#" onclick="document.getElementById('add-server-modal').classList.remove('hidden')"
+       class="px-4 py-2 bg-hub-600 hover:bg-hub-500 rounded-lg text-sm font-medium transition-colors">
+      + Add Server
+    </a>
+  </div>
+
+  <!-- My Servers -->
+  <section>
+    <h2 class="text-sm font-semibold text-gray-400 uppercase tracking-wider mb-4">My Servers</h2>
+    {% if my_servers %}
+      <div class="space-y-3">
+        {% for server in my_servers %}
+        <div class="flex items-center justify-between p-4 rounded-xl bg-gray-900 border border-gray-800">
+          <div class="flex items-center gap-3">
+            <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-hub-700 to-purple-700
+                        flex items-center justify-center text-sm font-bold text-white">
+              {{ server.name[0]|upper }}
+            </div>
+            <div>
+              <a href="/servers/{{ server.slug }}"
+                 class="font-medium text-white hover:text-hub-400 transition-colors text-sm">
+                {{ server.name }}
+              </a>
+              <p class="text-xs text-gray-500">{{ server.slug }} · {{ server.tools|length }} tools</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-3">
+            <span class="text-xs px-2 py-0.5 rounded-full
+              {% if server.status.value == 'active' %}bg-green-900/60 text-green-400 border border-green-800
+              {% elif server.status.value == 'pending' %}bg-yellow-900/60 text-yellow-400 border border-yellow-800
+              {% else %}bg-gray-800 text-gray-500 border border-gray-700{% endif %}">
+              {{ server.status.value }}
+            </span>
+            <a href="/api/v1/servers/{{ server.slug }}"
+               class="text-xs text-gray-500 hover:text-gray-300 transition-colors">Edit</a>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+    {% else %}
+      <div class="py-16 text-center border border-dashed border-gray-700 rounded-2xl">
+        <p class="text-gray-500 mb-3">You haven't registered any servers yet.</p>
+        <a href="#"
+           class="text-sm text-hub-400 hover:text-hub-300 transition-colors">
+          Register your first MCP server →
+        </a>
+      </div>
+    {% endif %}
+  </section>
+
+  <!-- API Keys section -->
+  <section class="mt-12">
+    <div class="flex items-center justify-between mb-4">
+      <h2 class="text-sm font-semibold text-gray-400 uppercase tracking-wider">API Keys</h2>
+      <button
+        hx-get="/api/v1/auth/api-keys"
+        hx-target="#api-keys-list"
+        hx-trigger="load"
+        class="text-xs text-hub-400 hover:text-hub-300 transition-colors">
+        Refresh
+      </button>
+    </div>
+
+    <div id="api-keys-list" class="space-y-2 text-sm text-gray-400 py-4 text-center">
+      Loading…
+    </div>
+
+    <button
+      onclick="document.getElementById('create-key-form').classList.toggle('hidden')"
+      class="mt-3 px-4 py-2 bg-gray-800 hover:bg-gray-700 border border-gray-700
+             rounded-lg text-sm transition-colors">
+      + Create API Key
+    </button>
+
+    <form id="create-key-form" class="hidden mt-4 p-4 bg-gray-900 border border-gray-800 rounded-xl space-y-3"
+          hx-post="/api/v1/auth/api-keys"
+          hx-target="#api-keys-list"
+          hx-swap="innerHTML">
+      <div>
+        <label class="text-xs text-gray-400 block mb-1">Key name</label>
+        <input type="text" name="name" placeholder="e.g. my-agent"
+               class="w-full px-3 py-2 bg-gray-800 border border-gray-700 rounded-lg
+                      text-sm text-white focus:outline-none focus:border-hub-500" />
+      </div>
+      <button type="submit"
+              class="px-4 py-2 bg-hub-600 hover:bg-hub-500 rounded-lg text-sm transition-colors">
+        Generate
+      </button>
+    </form>
+  </section>
+</div>
+{% endblock %}

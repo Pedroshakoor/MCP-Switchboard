@@ -1,0 +1,209 @@
+{% extends "base.html" %}
+{% block title %}{{ server.name }} — MCP Hub{% endblock %}
+
+{% block content %}
+<div class="max-w-5xl mx-auto px-4 py-10">
+
+  <!-- Back -->
+  <a href="/servers" class="text-sm text-gray-500 hover:text-gray-300 transition-colors mb-6 inline-block">
+    ← Back to servers
+  </a>
+
+  <!-- Header -->
+  <div class="flex flex-col sm:flex-row sm:items-start gap-6 mb-10">
+    {% if server.icon_url %}
+      <img src="{{ server.icon_url }}" alt="{{ server.name }}"
+           class="w-16 h-16 rounded-2xl object-cover flex-shrink-0" />
+    {% else %}
+      <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-hub-700 to-purple-700
+                  flex items-center justify-center text-2xl font-bold text-white flex-shrink-0">
+        {{ server.name[0]|upper }}
+      </div>
+    {% endif %}
+
+    <div class="flex-1">
+      <div class="flex flex-wrap items-center gap-3 mb-1">
+        <h1 class="text-2xl font-bold text-white">{{ server.name }}</h1>
+        {% if server.is_official %}
+          <span class="text-xs px-2 py-0.5 rounded-full bg-hub-900/60 text-hub-400 border border-hub-700">
+            ✓ Official
+          </span>
+        {% endif %}
+        <span class="text-xs px-2 py-0.5 rounded-full
+          {% if server.status.value == 'active' %}bg-green-900/60 text-green-400 border border-green-800
+          {% elif server.status.value == 'degraded' %}bg-yellow-900/60 text-yellow-400 border border-yellow-800
+          {% else %}bg-gray-800 text-gray-500 border border-gray-700{% endif %}">
+          {{ server.status.value }}
+        </span>
+      </div>
+      {% if server.author %}
+        <p class="text-sm text-gray-500 mb-2">
+          by
+          {% if server.author_url %}
+            <a href="{{ server.author_url }}" target="_blank" class="hover:text-gray-300 transition-colors">
+              {{ server.author }}
+            </a>
+          {% else %}
+            {{ server.author }}
+          {% endif %}
+        </p>
+      {% endif %}
+      {% if server.description %}
+        <p class="text-gray-300">{{ server.description }}</p>
+      {% endif %}
+    </div>
+
+    <!-- Action buttons -->
+    <div class="flex flex-col gap-2 flex-shrink-0">
+      {% if server.repository_url %}
+        <a href="{{ server.repository_url }}" target="_blank"
+           class="px-4 py-2 text-sm bg-gray-800 hover:bg-gray-700 rounded-lg border border-gray-700 transition-colors text-center">
+          GitHub
+        </a>
+      {% endif %}
+      {% if server.homepage_url %}
+        <a href="{{ server.homepage_url }}" target="_blank"
+           class="px-4 py-2 text-sm bg-gray-800 hover:bg-gray-700 rounded-lg border border-gray-700 transition-colors text-center">
+          Website
+        </a>
+      {% endif %}
+    </div>
+  </div>
+
+  <!-- Stats bar -->
+  <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 mb-10">
+    {% for label, val in [
+        ("Trust Score", "%.0f/100"|format(server.trust_score)),
+        ("Tools", server.tools|length),
+        ("Installs", server.install_count),
+        ("Calls", server.call_count),
+    ] %}
+    <div class="p-4 rounded-xl bg-gray-900 border border-gray-800 text-center">
+      <div class="text-xl font-bold text-white">{{ val }}</div>
+      <div class="text-xs text-gray-500 mt-1">{{ label }}</div>
+    </div>
+    {% endfor %}
+  </div>
+
+  <!-- Tabs: Overview / Tools / Install -->
+  <div x-data="{ tab: 'tools' }" class="space-y-6">
+    <div class="flex gap-1 p-1 bg-gray-900 rounded-xl w-fit border border-gray-800">
+      {% for t in ["tools", "overview", "install"] %}
+      <button @click="tab = '{{ t }}'"
+              :class="tab === '{{ t }}' ? 'bg-gray-700 text-white' : 'text-gray-400 hover:text-white'"
+              class="px-4 py-2 rounded-lg text-sm font-medium transition-colors capitalize">
+        {{ t }}
+      </button>
+      {% endfor %}
+    </div>
+
+    <!-- Tools tab -->
+    <div x-show="tab === 'tools'" class="space-y-3">
+      {% if server.tools %}
+        {% for tool in server.tools %}
+        <div class="p-4 rounded-xl bg-gray-900 border border-gray-800">
+          <div class="flex items-start justify-between gap-3">
+            <div>
+              <code class="text-hub-400 text-sm font-mono font-bold">{{ tool.name }}</code>
+              {% if tool.is_dangerous %}
+                <span class="ml-2 text-xs px-1.5 py-0.5 rounded bg-red-900/60 text-red-400 border border-red-800">
+                  ⚠ dangerous
+                </span>
+              {% endif %}
+              {% if tool.description %}
+                <p class="text-sm text-gray-400 mt-1">{{ tool.description }}</p>
+              {% endif %}
+            </div>
+            <span class="text-xs text-gray-600 flex-shrink-0">{{ tool.call_count }} calls</span>
+          </div>
+        </div>
+        {% endfor %}
+      {% else %}
+        <p class="text-gray-500 text-sm">No tools discovered yet.
+          {% if current_user %}
+            <a href="#" class="text-hub-400 hover:underline">Sync from live server →</a>
+          {% endif %}
+        </p>
+      {% endif %}
+    </div>
+
+    <!-- Overview tab -->
+    <div x-show="tab === 'overview'" class="space-y-4">
+      {% if server.long_description %}
+        <div class="prose prose-invert prose-sm max-w-none text-gray-300">
+          {{ server.long_description }}
+        </div>
+      {% endif %}
+
+      <div class="grid sm:grid-cols-2 gap-4 text-sm">
+        {% if server.version %}
+          <div><span class="text-gray-500">Version:</span>
+               <span class="text-gray-300 ml-2">{{ server.version }}</span></div>
+        {% endif %}
+        {% if server.license %}
+          <div><span class="text-gray-500">License:</span>
+               <span class="text-gray-300 ml-2">{{ server.license }}</span></div>
+        {% endif %}
+        {% if server.transport %}
+          <div><span class="text-gray-500">Transport:</span>
+               <span class="text-gray-300 ml-2">{{ server.transport.value }}</span></div>
+        {% endif %}
+        {% if server.category %}
+          <div><span class="text-gray-500">Category:</span>
+               <a href="/servers?category={{ server.category }}"
+                  class="text-hub-400 ml-2 hover:underline">{{ server.category }}</a></div>
+        {% endif %}
+      </div>
+
+      {% if server.tags %}
+        <div class="flex flex-wrap gap-2 mt-2">
+          {% for tag in server.tags %}
+            <a href="/servers?tags={{ tag.tag }}"
+               class="text-xs px-2 py-1 rounded-full bg-gray-800 text-gray-400
+                      hover:bg-gray-700 hover:text-white transition-colors border border-gray-700">
+              {{ tag.tag }}
+            </a>
+          {% endfor %}
+        </div>
+      {% endif %}
+    </div>
+
+    <!-- Install tab -->
+    <div x-show="tab === 'install'" class="space-y-6">
+      <div class="p-5 rounded-xl bg-gray-900 border border-gray-800">
+        <h3 class="text-sm font-semibold text-white mb-3">Claude Desktop Config</h3>
+        <pre class="text-xs text-gray-300 overflow-x-auto"><code>{
+  "mcpServers": {
+    "{{ server.slug }}": {
+      {% if server.transport.value == 'stdio' and server.command %}
+      "command": "{{ server.command }}",
+      "args": {{ server.command_args or '[]' }}
+      {% else %}
+      "url": "{{ server.endpoint_url or 'https://your-server-url' }}"
+      {% endif %}
+    }
+  }
+}</code></pre>
+      </div>
+
+      <div class="p-5 rounded-xl bg-gray-900 border border-gray-800">
+        <h3 class="text-sm font-semibold text-white mb-3">Via MCP Hub Proxy (recommended)</h3>
+        <pre class="text-xs text-gray-300 overflow-x-auto"><code>{
+  "mcpServers": {
+    "mcp-hub": {
+      "url": "http://localhost:8000/api/v1/proxy/mcp",
+      "headers": {
+        "X-API-Key": "your-hub-api-key"
+      }
+    }
+  }
+}</code></pre>
+        <p class="text-xs text-gray-500 mt-2">
+          Connects you to <em>all</em> active servers through the hub's unified proxy.
+        </p>
+      </div>
+    </div>
+
+  </div>
+</div>
+{% endblock %}

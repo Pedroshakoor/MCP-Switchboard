@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+{% block title %}Browse MCP Servers{% endblock %}
+
+{% block content %}
+<div class="max-w-7xl mx-auto px-4 py-10">
+  <div class="flex flex-col lg:flex-row gap-8">
+
+    <!-- ── Sidebar ────────────────────────────────────────────────────── -->
+    <aside class="lg:w-56 flex-shrink-0">
+      <h2 class="text-sm font-semibold text-gray-300 uppercase tracking-wider mb-4">Categories</h2>
+      <nav class="space-y-1">
+        <a href="/servers"
+           class="block px-3 py-2 rounded-lg text-sm transition-colors
+                  {% if not category %}bg-hub-900/60 text-hub-400 border border-hub-800
+                  {% else %}text-gray-400 hover:text-white hover:bg-gray-800{% endif %}">
+          All Servers
+          <span class="float-right text-xs text-gray-500">{{ total }}</span>
+        </a>
+        {% for cat, cnt in categories %}
+        <a href="/servers?category={{ cat }}"
+           class="block px-3 py-2 rounded-lg text-sm transition-colors
+                  {% if category == cat %}bg-hub-900/60 text-hub-400 border border-hub-800
+                  {% else %}text-gray-400 hover:text-white hover:bg-gray-800{% endif %}">
+          {{ cat }}
+          <span class="float-right text-xs text-gray-500">{{ cnt }}</span>
+        </a>
+        {% endfor %}
+      </nav>
+    </aside>
+
+    <!-- ── Main ──────────────────────────────────────────────────────── -->
+    <div class="flex-1 min-w-0">
+
+      <!-- Search + header -->
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+        <h1 class="text-xl font-bold text-white">
+          {% if q %}Results for "{{ q }}"{% elif category %}{{ category|title }}{% else %}All Servers{% endif %}
+          <span class="text-sm font-normal text-gray-500 ml-2">{{ total }} found</span>
+        </h1>
+
+        <form method="GET" action="/servers"
+              hx-get="/servers"
+              hx-trigger="input changed delay:400ms from:#search-input"
+              hx-target="#server-results"
+              hx-swap="innerHTML"
+              class="flex gap-2">
+          {% if category %}
+            <input type="hidden" name="category" value="{{ category }}" />
+          {% endif %}
+          <input
+            id="search-input"
+            type="text"
+            name="q"
+            value="{{ q }}"
+            placeholder="Search servers…"
+            class="px-3 py-2 text-sm rounded-lg bg-gray-800 border border-gray-700
+                   text-white placeholder-gray-500 focus:outline-none
+                   focus:border-hub-500 focus:ring-1 focus:ring-hub-500 w-56 transition"
+          />
+        </form>
+      </div>
+
+      <!-- Results -->
+      <div id="server-results">
+        {% include "partials/server_list.html" %}
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

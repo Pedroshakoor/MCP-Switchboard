@@ -1,0 +1,17 @@
+{
+  "_comment": "Example: Register the filesystem MCP server",
+  "slug": "filesystem",
+  "name": "Filesystem MCP Server",
+  "description": "Read, write, and navigate the local filesystem through MCP. Sandboxed to allowed directories.",
+  "transport": "stdio",
+  "command": "npx",
+  "command_args": ["-y", "@modelcontextprotocol/server-filesystem", "/tmp"],
+  "version": "latest",
+  "author": "Anthropic",
+  "repository_url": "https://github.com/modelcontextprotocol/servers/tree/main/src/filesystem",
+  "homepage_url": "https://modelcontextprotocol.io",
+  "license": "MIT",
+  "category": "filesystem",
+  "tags": ["filesystem", "files", "read", "write", "official"],
+  "is_official": true
+}

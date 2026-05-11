@@ -1,0 +1,17 @@
+{
+  "_comment": "Example: Register a browser automation MCP server (Playwright-based)",
+  "slug": "browser",
+  "name": "Browser MCP Server",
+  "description": "Browser automation via Playwright. Navigate, click, fill forms, take screenshots, extract data.",
+  "transport": "stdio",
+  "command": "npx",
+  "command_args": ["-y", "@modelcontextprotocol/server-puppeteer"],
+  "version": "latest",
+  "author": "Anthropic",
+  "repository_url": "https://github.com/modelcontextprotocol/servers/tree/main/src/puppeteer",
+  "homepage_url": "https://modelcontextprotocol.io",
+  "license": "MIT",
+  "category": "browser",
+  "tags": ["browser", "automation", "playwright", "puppeteer", "web", "official"],
+  "is_official": true
+}

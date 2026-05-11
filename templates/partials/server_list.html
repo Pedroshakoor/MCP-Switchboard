@@ -1,0 +1,30 @@
+<!-- HTMX partial — injected on search/filter -->
+<div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4" id="server-grid">
+  {% for server in servers %}
+    {% include "partials/server_card.html" %}
+  {% else %}
+    <div class="col-span-3 py-16 text-center text-gray-500">
+      <p class="text-lg">No servers found</p>
+      <p class="text-sm mt-1">Try a different search or <a href="/register" class="text-hub-400 hover:underline">submit yours</a>.</p>
+    </div>
+  {% endfor %}
+</div>
+
+<!-- Pagination -->
+{% if pages > 1 %}
+<div class="flex justify-center gap-2 mt-8">
+  {% if page > 1 %}
+    <a href="?q={{ q }}&category={{ category }}&page={{ page - 1 }}"
+       class="px-3 py-1.5 rounded-lg bg-gray-800 hover:bg-gray-700 text-sm transition-colors">
+      ← Prev
+    </a>
+  {% endif %}
+  <span class="px-3 py-1.5 text-sm text-gray-400">{{ page }} / {{ pages }}</span>
+  {% if page < pages %}
+    <a href="?q={{ q }}&category={{ category }}&page={{ page + 1 }}"
+       class="px-3 py-1.5 rounded-lg bg-gray-800 hover:bg-gray-700 text-sm transition-colors">
+      Next →
+    </a>
+  {% endif %}
+</div>
+{% endif %}

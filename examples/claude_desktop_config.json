@@ -1,0 +1,44 @@
+{
+  "_comment": "Claude Desktop config examples — copy to ~/Library/Application Support/Claude/claude_desktop_config.json",
+
+  "option_1_direct_server": {
+    "_comment": "Connect directly to a specific MCP server (no hub required)",
+    "mcpServers": {
+      "github": {
+        "command": "npx",
+        "args": ["-y", "@modelcontextprotocol/server-github"],
+        "env": {
+          "GITHUB_PERSONAL_ACCESS_TOKEN": "<your-github-pat>"
+        }
+      }
+    }
+  },
+
+  "option_2_via_mcp_hub": {
+    "_comment": "Connect ALL servers through MCP Hub — one config, unlimited tools",
+    "mcpServers": {
+      "mcp-hub": {
+        "url": "http://localhost:8000/api/v1/proxy/mcp",
+        "headers": {
+          "X-API-Key": "hub_<your-api-key-here>"
+        }
+      }
+    }
+  },
+
+  "option_3_hub_plus_local": {
+    "_comment": "Mix: hub for remote servers + local filesystem for sensitive paths",
+    "mcpServers": {
+      "mcp-hub": {
+        "url": "http://localhost:8000/api/v1/proxy/mcp",
+        "headers": {
+          "X-API-Key": "hub_<your-api-key-here>"
+        }
+      },
+      "local-files": {
+        "command": "npx",
+        "args": ["-y", "@modelcontextprotocol/server-filesystem", "/Users/me/projects"]
+      }
+    }
+  }
+}
